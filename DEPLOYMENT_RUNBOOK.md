@@ -15,7 +15,10 @@ end and I will wire them into the git-ignored config and finish the push.
 - `.env.production` template created at the project root (**git-ignored**),
   including a freshly generated 64-character `FLASK_SECRET_KEY`.
 - Local git repository initialised and committed: `86ec6fe` (132 files, no
-  secrets, no `.venv`, no `.env`, no APKs).
+  secrets, no `.venv`, no `.env`, no APKs), plus `4944756` (this runbook).
+- Production Docker image `nutriscan-ai:latest` **built successfully** and smoke
+  tested as a real container: `/api/health` = 200, `/api/ready` = 200,
+  `/` = 200. Test container removed afterwards.
 
 ## 1. Supabase — free project (your step)
 
