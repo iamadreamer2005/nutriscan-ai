@@ -32,6 +32,12 @@ end and I will wire them into the git-ignored config and finish the push.
 - Fixed deployment issue: the first deploy failed because `TRUSTED_HOSTS` was
   set to the wrong hostname, making Render health checks return 400. After
   setting it to `nutriscan-ai-kakk.onrender.com`, the service went Live.
+- Android **release APK built successfully** with JDK 17:
+  `android/app/build/outputs/apk/release/app-release.apk` (~25.8 MB), with
+  `WEB_APP_URL = https://nutriscan-ai-kakk.onrender.com`. It is signed with the
+  debug key (installable, not publishable) because no `keystore.properties`
+  was supplied — create one for Play Store signing.
+- Final backend suite re-run after deployment: **151 passed**.
   (<https://dashboard.render.com/web/srv-dcepe7o473hc738o0mig>)
 - `TRUSTED_HOSTS` and `CORS_ORIGINS` must use **`nutriscan-ai-kakk.onrender.com`**,
   not `nutriscan-ai.onrender.com`. Supabase redirect URLs / Site URL must use
