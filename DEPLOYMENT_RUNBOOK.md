@@ -30,15 +30,18 @@ end and I will wire them into the git-ignored config and finish the push.
    `database/schema.sql` → **Run**.
 4. **New query** → paste `database/policies.sql` → **Run**.
    ⚠️ RLS is mandatory; the app is not safe without it.
-5. Verify RLS in a new query:
+5. **New query → paste `database/grants_fix.sql` → Run.** In new projects,
+   tables created by the SQL Editor are not auto-granted to the API roles;
+   without this the service-role key gets `403 permission denied for table`.
+6. Verify RLS in a new query:
 
    ```sql
    select tablename, rowsecurity from pg_tables where schemaname = 'public';
    ```
 
    `profiles` and `scans` must both show `true`.
-6. **Skip `database/seed_demo.sql`** — it is demo data only.
-7. Sign-in choice (pick one):
+7. **Skip `database/seed_demo.sql`** — it is demo data only.
+8. Sign-in choice (pick one):
    - **Easiest / no extra credentials:** use the **email magic link** button on
      the login page. Supabase Email auth is enabled by default. Free-tier email
      sending is rate-limited, which is fine for a project demo.
