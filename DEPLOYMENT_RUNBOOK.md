@@ -20,6 +20,15 @@ end and I will wire them into the git-ignored config and finish the push.
   tested as a real container: `/api/health` = 200, `/api/ready` = 200,
   `/` = 200. Test container removed afterwards.
 
+## Deployed instance
+
+- Live URL: **https://nutriscan-ai-kakk.onrender.com/**
+- Render Service ID: `srv-dcepe7o473hc738o0mig`
+  (<https://dashboard.render.com/web/srv-dcepe7o473hc738o0mig>)
+- `TRUSTED_HOSTS` and `CORS_ORIGINS` must use **`nutriscan-ai-kakk.onrender.com`**,
+  not `nutriscan-ai.onrender.com`. Supabase redirect URLs / Site URL must use
+  the same hostname. The Android release URL default has been updated to match.
+
 ## 1. Supabase — free project (your step)
 
 1. Open <https://supabase.com> → **Sign in** (GitHub is easiest) → **New project**.
