@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="NutriScan AI">
+  <defs>
+    <linearGradient id="g" x1="12" y1="8" x2="86" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b3d2c"/>
+      <stop offset=".55" stop-color="#178a52"/>
+      <stop offset="1" stop-color="#b9ea83"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(30 22) rotate(48) scale(58)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0b3d2c" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <rect x="5" y="5" width="86" height="86" rx="27" fill="url(#g)" filter="url(#shadow)"/>
+  <rect x="5" y="5" width="86" height="86" rx="27" fill="url(#glow)"/>
+  <path d="M62.7 29.6c-13.4.9-24.4 6.1-30 14.3-4.3 6.2-4.8 13.1-1.4 18.1 3.5 5.1 10.3 6.4 16.9 3.2 10.3-5 15.3-18.1 14.5-35.6Z" fill="#fff" fill-opacity=".96"/>
+  <path d="M58.8 36.4c-4.1 7.5-10.3 13.7-18.7 20.2" stroke="#178a52" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M23 31V23.5c0-2 1.6-3.5 3.5-3.5H34M62 20h7.5c2 0 3.5 1.6 3.5 3.5V31M73 65v7.5c0 2-1.6 3.5-3.5 3.5H62M34 76h-7.5c-2 0-3.5-1.6-3.5-3.5V65" stroke="#fff" stroke-opacity=".85" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="72" cy="24" r="4.4" fill="#d9ff9e"/>
+</svg>

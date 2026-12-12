@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0f5132" />
+  <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
+  <title>Product analysis — NutriScan AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <header class="topbar" id="app-header"></header>
+    <div id="status-banners" aria-live="polite"></div>
+
+    <main class="page" id="main-content" tabindex="-1">
+      <div class="page-mesh" aria-hidden="true"><canvas data-mesh="page"></canvas></div>
+      <div class="container stack">
+        <!-- Input panel -->
+        <section class="card" id="input-panel">
+          <div class="spread">
+            <div>
+              <h2 style="margin-bottom:.2rem;">Analyse a product</h2>
+              <p class="muted mb-0">Scan a barcode, search Open Food Facts, or enter the label values yourself.</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="android-scan-btn" type="button" style="display:none;">📷 Scan</button>
+          </div>
+
+          <div class="row mt-2" role="tablist" aria-label="Input method">
+            <button class="btn btn-primary btn-sm" id="tab-search" type="button" role="tab" aria-selected="true" aria-controls="panel-search" tabindex="0">Search by name</button>
+            <button class="btn btn-secondary btn-sm" id="tab-barcode" type="button" role="tab" aria-selected="false" aria-controls="panel-barcode" tabindex="-1">Enter barcode</button>
+            <button class="btn btn-secondary btn-sm" id="tab-manual" type="button" role="tab" aria-selected="false" aria-controls="panel-manual" tabindex="-1">Manual entry</button>
+          </div>
+
+          <div id="panel-search" class="mt-2" role="tabpanel" aria-labelledby="tab-search" tabindex="0">
+            <div class="row">
+              <input class="input" id="search-input" placeholder="e.g. whole wheat bread" style="flex:1;min-width:220px;" />
+              <button class="btn btn-primary" id="search-btn" type="button">Search</button>
+            </div>
+            <div id="search-results" class="mt-2"></div>
+          </div>
+
+          <div id="panel-barcode" class="mt-2" style="display:none;" role="tabpanel" aria-labelledby="tab-barcode" aria-hidden="true" tabindex="0">
+            <form id="barcode-form" class="row">
+              <input class="input" id="barcode-input" inputmode="numeric" maxlength="14" placeholder="8–14 digit barcode" style="flex:1;min-width:220px;" />
+              <button class="btn btn-primary" type="submit">Look up</button>
+            </form>
+            <p class="hint">If Open Food Facts has no entry, use manual entry so nothing is guessed.</p>
+          </div>
+
+          <div id="panel-manual" class="mt-2" style="display:none;" role="tabpanel" aria-labelledby="tab-manual" aria-hidden="true" tabindex="0">
+            <form id="manual-form" novalidate>
+              <div class="grid-2">
+                <div class="field">
+                  <label class="label" for="m-name">Product name *</label>
+                  <input class="input" id="m-name" required maxlength="200" />
+                </div>
+                <div class="field">
+                  <label class="label" for="m-brand">Brand</label>
+                  <input class="input" id="m-brand" maxlength="100" />
+                </div>
+                <div class="field">
+                  <label class="label" for="m-barcode">Barcode (optional)</label>
+                  <input class="input" id="m-barcode" inputmode="numeric" maxlength="14" />
+                </div>
+                <div class="field">
+                  <label class="label" for="m-serving">Serving size (optional)</label>
+                  <input class="input" id="m-serving" maxlength="50" placeholder="e.g. 30 g" />
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="m-ingredients">Ingredients (optional)</label>
+                <textarea class="textarea" id="m-ingredients" maxlength="3000"></textarea>
+              </div>
+              <div class="field">
+                <label class="label" for="m-allergens">Allergens (comma separated)</label>
+                <input class="input" id="m-allergens" placeholder="milk, gluten" />
+              </div>
+
+              <p class="label mt-2">Nutrition per 100 g / 100 ml <span class="muted tiny">(leave blank if unknown)</span></p>
+              <div class="grid-2">
+                <div class="field"><label class="label" for="n-energy">Energy (kcal)</label><input class="input" id="n-energy" type="number" min="0" step="0.01" /></div>
+                <div class="field"><label class="label" for="n-fat">Total fat (g)</label><input class="input" id="n-fat" type="number" min="0" step="0.01" /></div>
+                <div class="field"><label class="label" for="n-satfat">Saturated fat (g)</label><input class="input" id="n-satfat" type="number" min="0" step="0.01" /></div>
+                <div class="field"><label class="label" for="n-carbs">Carbohydrates (g)</label><input class="input" id="n-carbs" type="number" min="0" step="0.01" /></div>
+                <div class="field"><label class="label" for="n-sugars">Sugars (g)</label><input class="input" id="n-sugars" type="number" min="0" step="0.01" /></div>
+                <div class="field"><label class="label" for="n-protein">Protein (g)</label><input class="input" id="n-protein" type="number" min="0" step="0.01" /></div>
+                <div class="field"><label class="label" for="n-fiber">Fibre (g)</label><input class="input" id="n-fiber" type="number" min="0" step="0.01" /></div>
+                <div class="field"><label class="label" for="n-sodium">Sodium (mg)</label><input class="input" id="n-sodium" type="number" min="0" step="0.01" /></div>
+              </div>
+              <div class="checkbox-row mb-0">
+                <input type="checkbox" id="m-beverage" />
+                <label for="m-beverage">This is a beverage (values per 100 ml)</label>
+              </div>
+              <button class="btn btn-primary mt-2" type="submit" id="manual-submit">Analyse manual entry</button>
+            </form>
+          </div>
+        </section>
+
+        <div id="analysis-status" role="status" aria-live="polite"></div>
+        <div id="analysis-root"></div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" id="app-bottom-nav" aria-label="Mobile navigation"></nav>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/mesh.js"></script>
+  <script src="/js/analysis.js"></script>
+</body>
+</html>

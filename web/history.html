@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0f5132" />
+  <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
+  <title>Scan history — NutriScan AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <header class="topbar" id="app-header"></header>
+    <div id="status-banners" aria-live="polite"></div>
+
+    <main class="page" id="main-content" tabindex="-1">
+      <div class="page-mesh" aria-hidden="true"><canvas data-mesh="page"></canvas></div>
+      <div class="container stack">
+        <div class="page-header">
+          <div>
+            <h1 style="font-size:clamp(1.5rem,3vw,2rem);">Scan history</h1>
+            <p>Every analysis you have saved, newest first.</p>
+          </div>
+          <div class="row">
+            <a class="btn btn-secondary" href="/compare.html">Compare</a>
+            <a class="btn btn-primary" href="/analysis.html">New scan</a>
+            <button class="btn btn-danger-soft" id="clear-history" type="button">Clear history</button>
+          </div>
+        </div>
+
+        <div id="history-alert" role="status" aria-live="polite"></div>
+
+        <div class="compare-toolbar" id="compare-toolbar">
+          <span class="tiny" id="compare-count">Tick two scans to compare them.</span>
+          <div class="row">
+            <button class="btn btn-sm btn-primary" id="compare-selected" type="button" disabled>Compare selected</button>
+            <button class="btn btn-sm btn-secondary" id="clear-compare" type="button" disabled>Clear selection</button>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="card-title">
+            <h3>Your scans</h3>
+            <span class="tiny muted" id="history-count"></span>
+          </div>
+          <div id="history-list">
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line w-60"></div>
+          </div>
+        </section>
+
+        <div class="row" id="pagination" style="display:none;justify-content:center;">
+          <button class="btn btn-secondary btn-sm" id="prev-page" type="button">Previous</button>
+          <span class="tiny muted" id="page-label"></span>
+          <button class="btn btn-secondary btn-sm" id="next-page" type="button">Next</button>
+        </div>
+
+        <p class="disclaimer">
+          Cached copies of your scans are stored in this browser so you can review them offline.
+          Signing out does not delete server-side history; use “Delete” or “Clear history” for that.
+        </p>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" id="app-bottom-nav" aria-label="Mobile navigation"></nav>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/mesh.js"></script>
+  <script src="/js/history.js"></script>
+</body>
+</html>

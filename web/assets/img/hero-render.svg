@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" fill="none">
+  <defs>
+    <radialGradient id="orb" cx="0" cy="0" r="1" gradientTransform="translate(596 344) rotate(90) scale(368)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a3d977" stop-opacity=".72"/>
+      <stop offset=".45" stop-color="#24975a" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#0b3d2c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="0" cy="0" r="1" gradientTransform="translate(250 600) rotate(90) scale(260)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4caf7d" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#4caf7d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="120" y1="180" x2="720" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".27"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="glassEdge" x1="160" y1="120" x2="660" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".75"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".34"/>
+    </linearGradient>
+    <linearGradient id="leafG" x1="160" y1="560" x2="360" y2="740" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c8f39a"/>
+      <stop offset="1" stop-color="#2c8a56"/>
+    </linearGradient>
+    <linearGradient id="leafG2" x1="60" y1="300" x2="300" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8fe08a"/>
+      <stop offset="1" stop-color="#0f5132"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="680" y1="90" x2="830" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffe08a"/>
+      <stop offset=".55" stop-color="#f5a623"/>
+      <stop offset="1" stop-color="#d97b12"/>
+    </linearGradient>
+    <linearGradient id="avocado" x1="660" y1="540" x2="820" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7aa52c"/>
+      <stop offset=".6" stop-color="#3c6d1f"/>
+      <stop offset="1" stop-color="#173f16"/>
+    </linearGradient>
+    <linearGradient id="oat" x1="60" y1="120" x2="220" y2="330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f7e7b4"/>
+      <stop offset="1" stop-color="#b98637"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="blur8" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="26" stdDeviation="28" flood-color="#041d13" flood-opacity=".35"/>
+    </filter>
+  </defs>
+
+  <circle cx="596" cy="344" r="368" fill="url(#orb)"/>
+  <circle cx="250" cy="600" r="260" fill="url(#orb2)"/>
+
+  <!-- orbit rings -->
+  <g opacity=".5" stroke="#d8ffc0" stroke-width="1.1">
+    <ellipse cx="590" cy="350" rx="352" ry="284" transform="rotate(-16 590 350)" stroke-dasharray="3 11"/>
+    <ellipse cx="590" cy="350" rx="274" ry="218" transform="rotate(24 590 350)" stroke-dasharray="2 9" opacity=".7"/>
+    <circle cx="590" cy="350" r="326" opacity=".25"/>
+  </g>
+
+  <!-- floating glass panels -->
+  <g filter="url(#shadow)">
+    <rect x="92" y="178" width="242" height="132" rx="30" fill="url(#glass)" stroke="url(#glassEdge)" stroke-width="1.4" transform="rotate(-15 92 178)"/>
+    <rect x="700" y="402" width="164" height="96" rx="26" fill="url(#glass)" stroke="url(#glassEdge)" stroke-width="1.2" transform="rotate(12 700 402)"/>
+    <rect x="570" y="650" width="214" height="84" rx="24" fill="url(#glass)" stroke="url(#glassEdge)" stroke-width="1.2" transform="rotate(-6 570 650)"/>
+  </g>
+  <g opacity=".72">
+    <rect x="126" y="225" width="86" height="10" rx="5" fill="#fff" opacity=".8" transform="rotate(-15 126 225)"/>
+    <rect x="126" y="249" width="132" height="8" rx="4" fill="#fff" opacity=".38" transform="rotate(-15 126 249)"/>
+    <rect x="126" y="270" width="106" height="8" rx="4" fill="#fff" opacity=".25" transform="rotate(-15 126 270)"/>
+    <circle cx="730" cy="436" r="20" fill="#d9ff9e" opacity=".9"/>
+    <path d="m723 436 5 5 9-10" stroke="#0f5132" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="766" y="424" width="58" height="7" rx="3.5" fill="#fff" opacity=".7"/>
+    <rect x="766" y="440" width="42" height="6" rx="3" fill="#fff" opacity=".35"/>
+    <rect x="602" y="688" width="92" height="9" rx="4.5" fill="#fff" opacity=".72"/>
+    <rect x="602" y="707" width="140" height="7" rx="3.5" fill="#fff" opacity=".32"/>
+  </g>
+
+  <!-- fruit / botanical render -->
+  <g filter="url(#shadow)">
+    <circle cx="760" cy="158" r="74" fill="url(#orange)"/>
+    <circle cx="760" cy="158" r="60" fill="#ffd67d" opacity=".32"/>
+    <g stroke="#fff8dc" stroke-width="4" stroke-linecap="round" opacity=".85">
+      <path d="M760 100v116M702 158h116M719 117l82 82M801 117l-82 82"/>
+    </g>
+    <circle cx="736" cy="134" r="18" fill="#fff" opacity=".18"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <path d="M742 598c42 0 76 30 76 70 0 46-34 82-76 82s-76-36-76-82c0-40 34-70 76-70Z" fill="url(#avocado)"/>
+    <path d="M742 616c31 0 57 24 57 54 0 36-26 64-57 64s-57-28-57-64c0-30 26-54 57-54Z" fill="#d9ef9a"/>
+    <circle cx="742" cy="676" r="27" fill="#a05c22"/>
+    <circle cx="733" cy="668" r="9" fill="#fff" opacity=".28"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <path d="M258 526c-76 34-120 96-120 158 0 26 8 46 20 58 22-54 72-112 138-154 32-20 48-54 34-82-16-32-44-8-72 20Z" fill="url(#leafG)"/>
+    <path d="M178 712c26-72 70-128 128-166" stroke="#0b3d2c" stroke-opacity=".28" stroke-width="4" stroke-linecap="round"/>
+    <path d="M122 444c-58 4-100 38-112 86 26 4 52 0 76-14 30-16 50-42 58-72-8-2-16-2-22 0Z" fill="url(#leafG2)"/>
+  </g>
+
+  <g filter="url(#shadow)" opacity=".95">
+    <path d="M206 198c-20-8-38-28-44-52 26 0 50 12 64 32 8 12 10 26 6 38-10 0-19-6-26-18Z" fill="#8fe08a"/>
+    <path d="M168 250c-4-24 4-52 22-72 12 18 14 42 6 62-4 12-14 22-26 26-2-4-2-10-2-16Z" fill="url(#leafG2)"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <path d="M106 108c-22 74-14 150 22 214 18 32 54 54 88 48-2-64-30-136-70-190-12-18-24-42-40-72Z" fill="url(#oat)"/>
+    <g fill="#fdf3d3">
+      <ellipse cx="150" cy="140" rx="10" ry="20" transform="rotate(-30 150 140)"/>
+      <ellipse cx="176" cy="184" rx="10" ry="20" transform="rotate(-24 176 184)"/>
+      <ellipse cx="199" cy="230" rx="10" ry="20" transform="rotate(-18 199 230)"/>
+      <ellipse cx="218" cy="278" rx="10" ry="20" transform="rotate(-12 218 278)"/>
+    </g>
+  </g>
+
+  <!-- particles -->
+  <g fill="#e8ffd2">
+    <circle cx="450" cy="104" r="5" opacity=".8"/>
+    <circle cx="836" cy="316" r="4" opacity=".6"/>
+    <circle cx="348" cy="652" r="3.4" opacity=".7"/>
+    <circle cx="526" cy="690" r="5.4" opacity=".5"/>
+    <circle cx="676" cy="92" r="3" opacity=".55"/>
+    <circle cx="92" cy="570" r="4" opacity=".45"/>
+  </g>
+  <g fill="none" stroke="#e8ffd2" stroke-width="1.2" opacity=".45">
+    <path d="M420 156h14M427 149v14"/>
+    <path d="M836 520h12M842 514v12"/>
+    <path d="M306 84h10M311 79v10"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nutriscan_primary">#166534</color>
+    <color name="nutriscan_primary_dark">#14532D</color>
+    <color name="nutriscan_accent">#16A34A</color>
+    <color name="nutriscan_background">#F7FBF8</color>
+    <color name="nutriscan_surface">#FFFFFFFF</color>
+    <color name="nutriscan_text">#0F172A</color>
+    <color name="black">#FF000000</color>
+</resources>

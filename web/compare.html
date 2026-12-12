@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compare assessments — NutriScan AI</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0f5132" />
+  <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <header class="topbar" id="app-header"></header>
+    <div id="status-banners" aria-live="polite"></div>
+
+    <main class="page" id="main-content" tabindex="-1">
+      <div class="page-mesh" aria-hidden="true"><canvas data-mesh="page"></canvas></div>
+      <div class="container stack">
+        <div class="page-header">
+          <div>
+            <h1 style="font-size:clamp(1.5rem,3vw,2rem);">Compare assessments</h1>
+            <p>Place two saved products side by side. Values are per 100 g or 100 ml.</p>
+          </div>
+          <a class="btn btn-secondary" href="/history.html">Back to history</a>
+        </div>
+
+        <section class="card">
+          <div class="card-title">
+            <h3>Choose two saved scans</h3>
+            <span class="tiny muted" id="compare-count">Loading your scans…</span>
+          </div>
+          <div class="compare-picker">
+            <div class="field">
+              <label class="label" for="compare-a">Product A</label>
+              <select id="compare-a" class="input" aria-label="Product A"></select>
+            </div>
+            <div class="field">
+              <label class="label" for="compare-b">Product B</label>
+              <select id="compare-b" class="input" aria-label="Product B"></select>
+            </div>
+            <button class="btn btn-primary" id="compare-btn" type="button" disabled>Compare</button>
+          </div>
+          <p class="tiny muted mt-2 mb-0">
+            You can also tick two scans on the <a href="/history.html">history page</a> and choose
+            “Compare selected”.
+          </p>
+        </section>
+
+        <div id="compare-alert" role="status" aria-live="polite"></div>
+        <div id="compare-root">
+          <div class="empty-state">
+            <span class="emoji">⚖️</span>
+            <p>Choose two products above to see their nutrition scores, completeness and key nutrients side by side.</p>
+          </div>
+        </div>
+
+        <p class="disclaimer">
+          A higher nutrition score does not mean a product is suitable for everyone. Personal suitability
+          depends on allergies, dietary preferences and goals, and is shown separately on each assessment.
+          Comparisons use the data saved with each scan; missing values are shown as “Not available”, never
+          estimated.
+        </p>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" id="app-bottom-nav" aria-label="Mobile navigation"></nav>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/mesh.js"></script>
+  <script src="/js/compare.js"></script>
+</body>
+</html>

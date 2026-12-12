@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Compile
+        run: python -m compileall -q app tests run.py wsgi.py gunicorn.conf.py
+      - name: Test
+        run: python -m pytest -q
+
+  frontend:
+    name: Frontend syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check JavaScript
+        run: |
+          for file in web/js/*.js web/service-worker.js; do
+            node --check "$file"
+          done
+      - name: Validate manifest
+        run: node -e "JSON.parse(require('fs').readFileSync('web/manifest.json','utf8'))"
+
+  android:
+    name: Android debug build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Install SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+      - name: Generate local.properties from ANDROID_HOME
+        working-directory: android
+        run: echo "sdk.dir=${ANDROID_HOME}" > local.properties
+      - name: Assemble debug APK
+        working-directory: android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :app:assembleDebug --no-daemon --stacktrace
+
+  docker:
+    name: Docker build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production image
+        run: docker build -t nutriscan-ai .
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject committed credentials
+        run: |
+          if grep -rInE 'nvapi-[A-Za-z0-9_-]{10,}|eyJhbGciOi[A-Za-z0-9._-]{20,}|sk-[A-Za-z0-9]{20,}' \
+            --exclude-dir=.git --exclude-dir=.venv --exclude='*.example' .; then
+            echo "Potential credential found"; exit 1
+          fi
+          echo "No credential patterns found"

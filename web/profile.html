@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0f5132" />
+  <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
+  <title>Profile settings — NutriScan AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <header class="topbar" id="app-header"></header>
+    <div id="status-banners" aria-live="polite"></div>
+
+    <main class="page" id="main-content" tabindex="-1">
+      <div class="page-mesh" aria-hidden="true"><canvas data-mesh="page"></canvas></div>
+      <div class="container stack">
+        <div class="page-header">
+          <div>
+            <h1 style="font-size:clamp(1.5rem,3vw,2rem);">Profile settings</h1>
+            <p>These details personalise your suitability analysis.</p>
+          </div>
+        </div>
+
+        <div id="profile-alert" role="status" aria-live="polite"></div>
+
+        <form id="profile-form" class="stack" novalidate>
+          <section class="card">
+            <div class="card-title"><h3>Basic details</h3></div>
+            <div class="grid-2">
+              <div class="field">
+                <label class="label" for="p-name">Name</label>
+                <input class="input" id="p-name" maxlength="80" autocomplete="name" />
+              </div>
+              <div class="field">
+                <label class="label" for="p-email">Email</label>
+                <input class="input" id="p-email" disabled />
+                <p class="hint">Managed by your sign-in provider.</p>
+              </div>
+              <div class="field">
+                <label class="label" for="p-age-group">Age group</label>
+                <select class="select" id="p-age-group">
+                  <option value="">Prefer not to say</option>
+                  <option value="child_under_5">Under 5</option>
+                  <option value="child_5_12">5–12</option>
+                  <option value="teen_13_17">13–17</option>
+                  <option value="adult_18_29">18–29</option>
+                  <option value="adult_30_44">30–44</option>
+                  <option value="adult_45_59">45–59</option>
+                  <option value="senior_60_plus">60+</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="label" for="p-age">Exact age (optional)</label>
+                <input class="input" id="p-age" type="number" min="1" max="120" />
+                <p class="hint">Used only to keep guidance age-appropriate.</p>
+              </div>
+              <div class="field">
+                <label class="label" for="p-height">Height in cm (optional)</label>
+                <input class="input" id="p-height" type="number" min="50" max="250" step="0.1" />
+              </div>
+              <div class="field">
+                <label class="label" for="p-activity">Activity level</label>
+                <select class="select" id="p-activity">
+                  <option value="">Prefer not to say</option>
+                  <option value="sedentary">Sedentary</option>
+                  <option value="light">Lightly active</option>
+                  <option value="moderate">Moderately active</option>
+                  <option value="active">Active</option>
+                  <option value="very_active">Very active</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-title"><h3>Diet & allergies</h3></div>
+            <div class="grid-2">
+              <div class="field">
+                <label class="label" for="p-diet">Dietary preference</label>
+                <select class="select" id="p-diet">
+                  <option value="">Prefer not to say</option>
+                  <option value="omnivore">Omnivore</option>
+                  <option value="vegetarian">Vegetarian</option>
+                  <option value="vegan">Vegan</option>
+                  <option value="eggetarian">Eggetarian</option>
+                  <option value="pescatarian">Pescatarian</option>
+                  <option value="jain">Jain</option>
+                  <option value="gluten_free">Gluten free</option>
+                  <option value="dairy_free">Dairy free</option>
+                  <option value="low_carb">Low carb</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="label" for="p-allergies">Food allergies</label>
+                <input class="input" id="p-allergies" placeholder="milk, peanut, gluten" />
+                <p class="hint">Comma separated. Used to flag conflicts, never for diagnosis.</p>
+              </div>
+            </div>
+            <div class="field mb-0">
+              <label class="label" for="p-goals">Nutrition goals</label>
+              <select class="select" id="p-goals" multiple size="6">
+                <option value="general_health">General health</option>
+                <option value="weight_loss">Weight loss</option>
+                <option value="weight_gain">Weight gain</option>
+                <option value="muscle_gain">Muscle gain</option>
+                <option value="heart_health">Heart health</option>
+                <option value="diabetes_awareness">Diabetes awareness</option>
+                <option value="better_digestion">Better digestion</option>
+                <option value="high_protein">High protein</option>
+                <option value="low_sugar">Low sugar</option>
+                <option value="low_sodium">Low sodium</option>
+              </select>
+              <p class="hint">Hold Ctrl (Windows) or Cmd (Mac) to select more than one.</p>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-title"><h3>Optional health information</h3></div>
+            <div class="alert alert-info">
+              Health conditions are optional and stored only if you explicitly consent. They are used to
+              adjust general food guidance — never to diagnose or treat anything.
+            </div>
+            <div class="field mt-2">
+              <label class="label" for="p-conditions">Health conditions</label>
+              <input class="input" id="p-conditions" placeholder="e.g. hypertension, type 2 diabetes" disabled />
+            </div>
+            <div class="checkbox-row">
+              <input type="checkbox" id="p-consent" />
+              <label for="p-consent">
+                I consent to storing my optional health conditions so NutriScan AI can tailor general
+                food guidance. I understand this is not medical advice.
+              </label>
+            </div>
+            <p class="hint">Withdrawing consent deletes the stored conditions on your next save.</p>
+          </section>
+
+          <div class="row">
+            <button class="btn btn-primary" type="submit" id="save-profile">Save profile</button>
+            <a class="btn btn-secondary" href="/dashboard.html">Back to dashboard</a>
+          </div>
+        </form>
+
+        <section class="card">
+          <div class="card-title"><h3>Privacy & data</h3></div>
+          <p class="muted">
+            You can delete individual scans from your history, clear all scans, or delete your account
+            entirely. Account deletion removes your profile and scan history; removing the sign-in record
+            may require an administrator when the server has no service-role key.
+          </p>
+          <div class="row">
+            <button class="btn btn-danger" id="delete-account" type="button">Delete my account</button>
+          </div>
+          <p class="disclaimer mt-2 mb-0">
+            NutriScan AI stores the minimum information needed to personalise analyses. Do not enter
+            sensitive medical records — the optional conditions field is for general dietary context only.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" id="app-bottom-nav" aria-label="Mobile navigation"></nav>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/mesh.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

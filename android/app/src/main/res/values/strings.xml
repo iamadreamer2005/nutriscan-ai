@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NutriScan AI</string>
+
+    <string name="scanner_initialising">Starting camera…</string>
+    <string name="scanner_hint">Point the camera at a product barcode</string>
+    <string name="barcode_found">Barcode found: %1$s</string>
+    <string name="barcode_scanned">Barcode: %1$s</string>
+    <string name="barcode_scan_error">Barcode scan failed: %1$s</string>
+    <string name="barcode_scan_failed">Barcode scanning failed. Please try again.</string>
+    <string name="oauth_webview_unsupported">Google sign-in is not supported inside the embedded WebView. Use the system browser, an email magic link, or demo mode instead.</string>
+    <string name="close_scanner">Close scanner</string>
+    <string name="torch_on">Torch on</string>
+    <string name="torch_off">Torch off</string>
+    <string name="torch_unavailable">This device has no flash</string>
+    <string name="camera_unavailable">Camera could not be started on this device.</string>
+    <string name="camera_permission_denied">Camera permission is required to scan barcodes.</string>
+    <string name="no_browser">No browser available to open this link.</string>
+</resources>

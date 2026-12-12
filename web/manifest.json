@@ -1,0 +1,48 @@
+{
+  "name": "NutriScan AI — Packaged Food Nutrition Analysis",
+  "short_name": "NutriScan AI",
+  "description": "Scan packaged food, understand nutrition labels and get transparent, rule-based scoring with optional AI commentary.",
+  "id": "/",
+  "start_url": "/dashboard.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7fbf8",
+  "theme_color": "#0f5132",
+  "lang": "en-IN",
+  "categories": ["health", "food", "lifestyle", "education"],
+  "icons": [
+    {
+      "src": "/assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Scan a product",
+      "short_name": "Scan",
+      "url": "/analysis.html",
+      "description": "Scan a barcode or search Open Food Facts"
+    },
+    {
+      "name": "Scan history",
+      "short_name": "History",
+      "url": "/history.html",
+      "description": "Review your saved assessments"
+    }
+  ]
+}

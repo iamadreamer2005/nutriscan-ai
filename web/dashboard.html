@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0f5132" />
+  <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
+  <title>Dashboard — NutriScan AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <header class="topbar" id="app-header"></header>
+    <div id="status-banners" aria-live="polite"></div>
+
+    <main class="page" id="main-content" tabindex="-1">
+      <div class="page-mesh" aria-hidden="true"><canvas data-mesh="page"></canvas></div>
+      <div class="container stack">
+        <section class="card card-hero card-lg">
+          <div class="spread" style="align-items:flex-start;">
+            <div>
+              <p class="tiny" style="text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.75);margin-bottom:.25rem;">Welcome back</p>
+              <h1 id="greeting" style="font-size:clamp(1.5rem,3vw,2rem);">Hello 👋</h1>
+              <p id="profile-summary" class="mb-0">Loading your profile…</p>
+            </div>
+            <div class="score-ring" id="latest-score" style="--value:0;--ring-color:#a3d977;display:none;">
+              <div class="center"><div class="score-value" style="color:#fff;">0</div><div class="score-unit" style="color:rgba(255,255,255,.75)">last score</div></div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-secondary" id="android-scan-btn" type="button" style="display:none;"><svg class="btn-icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#camera"></use></svg> Scan barcode</button>
+            <button class="btn btn-secondary" id="search-toggle" type="button"><svg class="btn-icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#search"></use></svg> Search product</button>
+            <a class="btn btn-secondary" href="/analysis.html#manual"><svg class="btn-icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#leaf"></use></svg> Enter manually</a>
+          </div>
+
+          <form id="barcode-form" class="mt-2" aria-label="Look up a product by barcode">
+            <div class="row">
+              <label class="sr-only" for="barcode-input">Barcode (8 to 14 digits)</label>
+              <input class="input" id="barcode-input" inputmode="numeric" pattern="[0-9]{8,14}" maxlength="14" placeholder="Enter an 8–14 digit barcode" autocomplete="off" style="flex:1;min-width:220px;" required />
+              <button class="btn btn-primary" type="submit">Analyse</button>
+            </div>
+            <p class="hint" style="color:rgba(255,255,255,.85);">Try a packaged product barcode. Products come from Open Food Facts.</p>
+          </form>
+
+          <div id="search-panel" class="mt-2" style="display:none;">
+            <div class="row">
+              <input class="input" id="search-input" placeholder="Search by product name, e.g. oats" style="flex:1;min-width:220px;" />
+              <button class="btn btn-primary" id="search-btn" type="button">Search</button>
+            </div>
+            <div id="search-results" class="mt-2"></div>
+          </div>
+        </section>
+
+        <section class="hero-stats" style="margin-top:0;">
+          <div class="card"><div class="tiny muted">Scans saved</div><div class="value" id="stat-scans" style="font-size:1.7rem;font-weight:800;">—</div></div>
+          <div class="card"><div class="tiny muted">Average score</div><div class="value" id="stat-average" style="font-size:1.7rem;font-weight:800;">—</div></div>
+          <div class="card"><div class="tiny muted">Last scan</div><div class="value" id="stat-last" style="font-size:1rem;font-weight:700;">—</div></div>
+          <div class="card"><div class="tiny muted">AI engine</div><div class="value" id="stat-ai" style="font-size:1rem;font-weight:700;">—</div></div>
+        </section>
+
+        <div class="grid-2" style="gap:1rem;align-items:start;">
+          <section class="card">
+            <div class="card-title">
+              <h3>Recent scans</h3>
+              <a href="/history.html" class="tiny">View all</a>
+            </div>
+            <div id="recent-scans"></div>
+          </section>
+          <section class="card">
+            <div class="card-title"><h3>Score trend</h3><span class="tiny muted">Higher is better</span></div>
+            <div class="chart-box short"><canvas id="trend-chart" aria-label="Nutrition score trend" role="img"></canvas></div>
+            <p class="tiny muted mt-1 mb-0">
+              Scores are a simplified Nutri-Score-inspired model, not official Nutri-Score.
+            </p>
+          </section>
+        </div>
+
+        <section class="alert alert-info">
+          <strong>How to read your score</strong>
+          Excellent ≥ 95 · Good 75–94 · Moderate 50–74 · Poor &lt; 50. Data completeness is shown on every
+          analysis, and a high score never means a product is safe for everyone.
+        </section>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" id="app-bottom-nav" aria-label="Mobile navigation"></nav>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/mesh.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

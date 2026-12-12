@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You are offline — NutriScan AI</title>
+  <meta name="theme-color" content="#0f5132" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main class="auth-wrap" id="main-content" tabindex="-1">
+    <div class="auth-card center">
+      <div style="font-size:3rem;" aria-hidden="true">📡</div>
+      <h1 style="font-size:1.7rem;">You are offline</h1>
+      <p class="muted">
+        NutriScan AI could not reach the server. Previously loaded assessments may still be
+        available from this device's cache.
+      </p>
+      <div class="alert alert-warning" style="text-align:left;">
+        <strong>No new AI analysis while offline</strong>
+        New NVIDIA NIM requests, product lookups and account changes need an internet connection.
+        Cached information is shown as saved and is not freshly verified.
+      </div>
+      <div class="row" style="justify-content:center;">
+        <a class="btn btn-primary" href="/history.html">Open cached history</a>
+        <a class="btn btn-secondary" href="/">Try again</a>
+      </div>
+      <p class="tiny muted mt-3 mb-0">NutriScan AI is educational and is not medical advice.</p>
+    </div>
+  </main>
+</body>
+</html>
