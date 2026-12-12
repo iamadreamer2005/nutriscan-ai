@@ -7,7 +7,7 @@ plugins {
 //   Physical device : http://<your-LAN-IP>:5000 via -Pnutriscan.webAppUrl=...
 //   Release build   : the deployed HTTPS URL below (override with -P... too)
 def webAppUrl = project.findProperty('nutriscan.webAppUrl')
-def releaseUrl = project.findProperty('nutriscan.releaseUrl') ?: 'https://nutriscan-ai.onrender.com'
+def releaseUrl = project.findProperty('nutriscan.releaseUrl') ?: 'https://nutriscan-ai-kakk.onrender.com'
 
 android {
     namespace 'com.nutriscan.ai'
