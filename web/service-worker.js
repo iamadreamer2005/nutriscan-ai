@@ -8,8 +8,8 @@
    ========================================================================== */
 "use strict";
 
-const VERSION = "nutriscan-v5";
-const LEGACY_VERSIONS = ["nutriscan-v1", "nutriscan-v2", "nutriscan-v3", "nutriscan-v4"];
+const VERSION = "nutriscan-v6";
+const LEGACY_VERSIONS = ["nutriscan-v1", "nutriscan-v2", "nutriscan-v3", "nutriscan-v4", "nutriscan-v5"];
 const STATIC_CACHE = `${VERSION}-static`;
 const PAGE_CACHE = `${VERSION}-pages`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
@@ -31,6 +31,7 @@ const APP_SHELL = [
   "/js/app.js",
   "/js/motion.js",
   "/js/mesh.js",
+  "/js/scanner.js",
   "/js/landing.js",
   "/js/login.js",
   "/js/dashboard.js",
@@ -47,6 +48,7 @@ const APP_SHELL = [
 ];
 
 const CDN_ASSETS = [
+  "https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/zxing-browser.min.js",
   "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js",
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",
   "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap",

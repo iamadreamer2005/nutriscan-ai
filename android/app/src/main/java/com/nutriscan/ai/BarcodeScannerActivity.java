@@ -69,7 +69,8 @@ public class BarcodeScannerActivity extends AppCompatActivity {
                         Barcode.FORMAT_EAN_8,
                         Barcode.FORMAT_UPC_A,
                         Barcode.FORMAT_UPC_E,
-                        Barcode.FORMAT_CODE_128)
+                        Barcode.FORMAT_CODE_128,
+                        Barcode.FORMAT_QR_CODE)
                 .build();
         scanner = BarcodeScanning.getClient(options);
 
@@ -192,7 +193,8 @@ public class BarcodeScannerActivity extends AppCompatActivity {
                 || format == Barcode.FORMAT_EAN_8
                 || format == Barcode.FORMAT_UPC_A
                 || format == Barcode.FORMAT_UPC_E
-                || format == Barcode.FORMAT_CODE_128;
+                || format == Barcode.FORMAT_CODE_128
+                || format == Barcode.FORMAT_QR_CODE;
     }
 
     private void onBarcodeDetected(String value) {

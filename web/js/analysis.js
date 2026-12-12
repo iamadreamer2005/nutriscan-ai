@@ -584,6 +584,34 @@
       scanBtn.addEventListener("click", function () { UI.startBarcodeScan(); });
     }
 
+    const cameraBtn = document.getElementById("camera-scan-btn");
+    if (cameraBtn) {
+      cameraBtn.addEventListener("click", async function () {
+        if (!window.NutriScanScanner) {
+          UI.toast("Camera scanner is unavailable on this page.", "error");
+          return;
+        }
+        UI.setBusy(cameraBtn, true, "Scanning…");
+        try {
+          const code = await window.NutriScanScanner.start();
+          if (/^\d{8,14}$/.test(code)) {
+            window.location.href = "/analysis.html?barcode=" + encodeURIComponent(code);
+          } else {
+            const search = document.getElementById("search-input");
+            if (search) {
+              search.value = code;
+              showTab("search", { focus: true });
+            }
+            UI.toast("Scanned: " + code + " — check the value and search again.", "error");
+          }
+        } catch (error) {
+          if (!error.cancelled) UI.toast(error.message || "Could not scan the code.", "error");
+        } finally {
+          UI.setBusy(cameraBtn, false);
+        }
+      });
+    }
+
     document.getElementById("barcode-form").addEventListener("submit", function (event) {
       event.preventDefault();
       const value = document.getElementById("barcode-input").value.trim();
