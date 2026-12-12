@@ -8,8 +8,8 @@
    ========================================================================== */
 "use strict";
 
-const VERSION = "nutriscan-v6";
-const LEGACY_VERSIONS = ["nutriscan-v1", "nutriscan-v2", "nutriscan-v3", "nutriscan-v4", "nutriscan-v5"];
+const VERSION = "nutriscan-v7";
+const LEGACY_VERSIONS = ["nutriscan-v1", "nutriscan-v2", "nutriscan-v3", "nutriscan-v4", "nutriscan-v5", "nutriscan-v6"];
 const STATIC_CACHE = `${VERSION}-static`;
 const PAGE_CACHE = `${VERSION}-pages`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;

@@ -201,8 +201,20 @@
     const cameraBtn = document.getElementById("camera-scan-btn");
     if (cameraBtn) {
       cameraBtn.addEventListener("click", async function () {
+        UI.toast("Opening camera…");
         if (!window.NutriScanScanner) {
-          UI.toast("Camera scanner is unavailable on this page.", "error");
+          try {
+            await new Promise(function (resolve, reject) {
+              const script = document.createElement("script");
+              script.src = "/js/scanner.js?v=7";
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          } catch (_) { /* reported below */ }
+        }
+        if (!window.NutriScanScanner) {
+          UI.toast("Camera scanner could not load. Reload the page and try again.", "error");
           return;
         }
         UI.setBusy(cameraBtn, true, "Scanning…");
