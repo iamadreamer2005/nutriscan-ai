@@ -1,0 +1,125 @@
+# NutriScan AI — Free-Tier Deployment Runbook
+
+Everything account-free is already done locally. The remaining steps need your
+free accounts. Follow this file top to bottom; send me the values listed at the
+end and I will wire them into the git-ignored config and finish the push.
+
+## 0. Already completed ✅
+
+- Backend suite: **151 passed**; Python compile, JS syntax, PWA manifest and all
+  asset references verified.
+- App boot verified in **development** (health/ready/root = 200) and in a
+  simulated **production** config (fail-fast validation passes, Supabase backend
+  selected, health/config = 200).
+- Stale "140 passed" text fixed in README and docs.
+- `.env.production` template created at the project root (**git-ignored**),
+  including a freshly generated 64-character `FLASK_SECRET_KEY`.
+- Local git repository initialised and committed: `86ec6fe` (132 files, no
+  secrets, no `.venv`, no `.env`, no APKs).
+
+## 1. Supabase — free project (your step)
+
+1. Open <https://supabase.com> → **Sign in** (GitHub is easiest) → **New project**.
+2. Name: `nutriscan-ai`. Generate a database password and **save it** (you may
+   never need it, but keep it). Region: nearest to you (e.g. Singapore/Mumbai).
+   Plan: **Free**. Click **Create project** and wait for provisioning (~1–2 min).
+3. **SQL Editor → New query** → paste the entire contents of
+   `database/schema.sql` → **Run**.
+4. **New query** → paste `database/policies.sql` → **Run**.
+   ⚠️ RLS is mandatory; the app is not safe without it.
+5. Verify RLS in a new query:
+
+   ```sql
+   select tablename, rowsecurity from pg_tables where schemaname = 'public';
+   ```
+
+   `profiles` and `scans` must both show `true`.
+6. **Skip `database/seed_demo.sql`** — it is demo data only.
+7. Sign-in choice (pick one):
+   - **Easiest / no extra credentials:** use the **email magic link** button on
+     the login page. Supabase Email auth is enabled by default. Free-tier email
+     sending is rate-limited, which is fine for a project demo.
+   - **Google sign-in (optional):** Google Cloud Console → OAuth client ID
+     (Web) → authorised redirect
+     `https://<PROJECT-REF>.supabase.co/auth/v1/callback`; then Supabase →
+     **Authentication → Providers → Google** → paste Client ID/Secret → enable.
+     Also set **Authentication → URL Configuration**: Site URL
+     `https://nutriscan-ai.onrender.com` and redirect URLs
+     `https://nutriscan-ai.onrender.com/**`.
+8. From **Project Settings → API** copy:
+   - **Project URL** → `SUPABASE_URL`
+   - **anon public key** → `SUPABASE_ANON_KEY`
+   - **service_role secret key** → `SUPABASE_SERVICE_ROLE_KEY` (server only)
+9. From **Project Settings → API → JWT Settings** copy the **JWT secret** →
+   `SUPABASE_JWT_SECRET`. If your new project uses asymmetric signing keys
+   instead, leave it blank — the backend derives the JWKS URL automatically.
+
+> Free-tier note: Supabase pauses free projects after a period of inactivity;
+> the first request after a pause takes longer. Confirm the exact policy in your
+> dashboard, and keep the project warm before a demo.
+
+## 2. NVIDIA NIM API key — free (your step)
+
+1. Open <https://build.nvidia.com> → sign in (free account).
+2. Go to **API keys** (or **Models → get API key**) → **Generate API key**.
+3. Copy the `nvapi-...` key and send it to me. Without it the deployed app still
+   works, but every assessment is labelled **rule-based**.
+
+## 3. GitHub repository — free (your step)
+
+1. Open <https://github.com> → **New repository**.
+2. Name it `nutriscan-ai` (any name works). Public or private — both fine.
+3. **Do NOT** tick "Add a README", ".gitignore" or a license — it must be empty.
+4. Click **Create repository** and paste the clone URL back to me:
+   `https://github.com/<your-username>/nutriscan-ai.git`
+5. I will push the prepared commit from your machine.
+
+## 4. Render deployment — free (after steps 1–3)
+
+1. Sign in at <https://render.com> with GitHub → **New → Blueprint** → select
+   the repository.
+2. Service name: `nutriscan-ai` (this fixes the URL:
+   `https://nutriscan-ai.onrender.com`). Tell me if you choose a different name.
+3. Render reads `render.yaml`. Fill every `sync: false` variable using
+   `.env.production` (root, git-ignored) and the credentials you sent me.
+   Critical ones:
+   - `FLASK_SECRET_KEY` = the generated value in `.env.production`
+   - `TRUSTED_HOSTS` = `nutriscan-ai.onrender.com`
+   - `CORS_ORIGINS` = `https://nutriscan-ai.onrender.com`
+   - `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`,
+     `SUPABASE_JWT_SECRET` (or `SUPABASE_JWKS_URL`)
+   - `NVIDIA_API_KEY`
+   - `OFF_USER_AGENT` (set a real contact email)
+4. Click **Apply** and wait for the first deploy (a few minutes).
+   `ALLOW_DEMO_MODE=false`, `ALLOW_MEMORY_DB=false`, `ENVIRONMENT=production`
+   are already set in `render.yaml` — do not change them.
+
+## 5. Verify the live service
+
+```bash
+curl https://nutriscan-ai.onrender.com/api/health
+curl https://nutriscan-ai.onrender.com/api/ready
+```
+
+Expect `"status": "ok"`, `ready` = `200` with `"storage": "ok"`, and
+`dependencies.storage = "supabase"`. Then open the site, sign in with the email
+magic link (or Google, if configured), scan/search a product, and confirm it
+appears in history.
+
+> Free-tier note: Render free web services sleep after inactivity; the first
+> request can take 30–60 s. The disk is ephemeral — that is why all data lives
+> in Supabase.
+
+## 6. Send me these values when ready
+
+1. Supabase Project URL
+2. Supabase anon key
+3. Supabase service_role key
+4. Supabase JWT secret — or "use JWKS"
+5. NVIDIA `nvapi-...` key
+6. GitHub repo URL
+7. Chosen Render service name (default: `nutriscan-ai`)
+
+Paste them in chat; I will place them **only** in the git-ignored
+`.env.production` and never in a tracked file. If you prefer, fill
+`.env.production` yourself and just send me the GitHub URL.
