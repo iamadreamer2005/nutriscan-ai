@@ -24,6 +24,14 @@ end and I will wire them into the git-ignored config and finish the push.
 
 - Live URL: **https://nutriscan-ai-kakk.onrender.com/**
 - Render Service ID: `srv-dcepe7o473hc738o0mig`
+- **Verified live (2026-12-13):** `/api/health` 200 with
+  `ai=nvidia_nim, storage=supabase, product_database=open_food_facts`;
+  `/api/ready` 200 `storage ok`; `/api/config` 200 `ai_enabled=true`,
+  `demo_mode_available=false`; `/` 200; authenticated `/api/auth/session`,
+  `/api/profile` and `/api/history` all 200 with a real Supabase JWT.
+- Fixed deployment issue: the first deploy failed because `TRUSTED_HOSTS` was
+  set to the wrong hostname, making Render health checks return 400. After
+  setting it to `nutriscan-ai-kakk.onrender.com`, the service went Live.
   (<https://dashboard.render.com/web/srv-dcepe7o473hc738o0mig>)
 - `TRUSTED_HOSTS` and `CORS_ORIGINS` must use **`nutriscan-ai-kakk.onrender.com`**,
   not `nutriscan-ai.onrender.com`. Supabase redirect URLs / Site URL must use
