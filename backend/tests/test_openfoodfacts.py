@@ -1,7 +1,7 @@
 """Open Food Facts normalisation tests (no network)."""
 from __future__ import annotations
 
-from app.services.openfoodfacts import normalize_product
+from app.services.openfoodfacts import SEARCH_FIELDS, normalize_product
 
 
 def test_normalisation_converts_sodium_grams_to_milligrams():
@@ -80,3 +80,15 @@ def test_umbrella_category_does_not_mark_food_as_beverage():
     )
     assert product["nutrition"].get("is_beverage") is None
     assert product["nutrition_per"] == "100g"
+
+
+def test_search_requests_every_field_used_by_normalisation():
+    """Search must not silently drop fields that barcode lookup returns."""
+    fields = set(SEARCH_FIELDS.split(","))
+    assert {
+        "code", "product_name", "product_name_en", "generic_name", "brands",
+        "image_front_url", "image_url", "serving_size", "categories",
+        "categories_tags", "ingredients_text", "ingredients_text_en",
+        "allergens_tags", "additives_tags", "nutriments", "nova_group",
+        "nutriscore_grade",
+    }.issubset(fields)

@@ -15,6 +15,16 @@ from ..utils.food_taxonomy import categories_indicate_beverage
 
 logger = logging.getLogger(__name__)
 
+# Every field read by normalize_product(). Requesting a shorter list would
+# silently strip Nutri-Score, serving size, categories and ingredient fallbacks
+# from search results even when Open Food Facts has them.
+SEARCH_FIELDS = (
+    "code,product_name,product_name_en,generic_name,brands,quantity,"
+    "image_front_url,image_url,serving_size,categories,categories_tags,"
+    "ingredients_text,ingredients_text_en,allergens_tags,additives_tags,"
+    "nutriments,nova_group,nutriscore_grade"
+)
+
 # OFF sometimes reports values per serving only; those keys are ignored on
 # purpose so per-100 g and per-serving data are never mixed.
 def _per_100(nutriments: dict, key: str) -> float | None:
@@ -188,10 +198,7 @@ class OpenFoodFactsClient:
             "action": "process",
             "json": 1,
             "page_size": max(1, min(limit, 25)),
-            "fields": (
-                "code,product_name,product_name_en,brands,quantity,image_front_url,"
-                "categories_tags,ingredients_text,nutriments,allergens_tags,additives_tags,nova_group"
-            ),
+            "fields": SEARCH_FIELDS,
         }
         try:
             response = self.session.get(
