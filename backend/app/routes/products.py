@@ -4,6 +4,7 @@ from __future__ import annotations
 from flask import Blueprint, current_app, jsonify, request
 
 from ..services.repository import fresh_cached_product
+from ..services.usda_fdc import merge_products, needs_enrichment
 from ..utils.decorators import require_auth
 from ..utils.errors import ApiError, NotFoundError
 from ..utils.validation import (
@@ -111,6 +112,24 @@ def validate_manual_product(payload: dict) -> dict:
     }
 
 
+def _supplement_barcode(services: dict, product: dict | None, barcode: str) -> tuple[dict | None, str]:
+    """Use verified USDA FoodData Central data to fill OFF gaps or replace a miss."""
+    usda = services.get("usda")
+    if not usda or not usda.enabled:
+        return product, "open_food_facts"
+    if product is not None and not needs_enrichment(product):
+        return product, "open_food_facts"
+    if not barcode.isdigit():
+        return product, "open_food_facts"
+
+    usda_product = usda.lookup_barcode(barcode)
+    if usda_product is None:
+        return product, "open_food_facts"
+    if product is None:
+        return usda_product, "usda_fdc"
+    return merge_products(product, usda_product), "open_food_facts+usda_fdc"
+
+
 @products_bp.get("/lookup")
 @require_auth
 def lookup():
@@ -125,13 +144,14 @@ def lookup():
         return jsonify({"product": cached, "source": "cache", "cached": True})
 
     product = services["off"].lookup(barcode)
+    product, source = _supplement_barcode(services, product, barcode)
     if product is None:
         raise NotFoundError(
-            "No product was found for this barcode in Open Food Facts. You can add nutrition values manually.",
+            "No product was found for this barcode in our product databases. You can add nutrition values manually.",
             code="product_not_found",
         )
     repo.cache_product(barcode, product)
-    return jsonify({"product": product, "source": "open_food_facts", "cached": False})
+    return jsonify({"product": product, "source": source, "cached": False})
 
 
 @products_bp.get("/search")
@@ -146,7 +166,29 @@ def search():
         raise ApiError("'limit' must be a number.", code="validation_error")
     limit = max(1, min(limit, 25))
 
-    results = current_app.extensions["nutriscan"]["off"].search(query, limit=limit)
+    services = current_app.extensions["nutriscan"]
+    results = services["off"].search(query, limit=limit)
+    usda = services.get("usda")
+    if usda and usda.enabled:
+        if not results:
+            results = usda.search(query, limit=limit)
+        else:
+            # Enrich up to three sparse results to stay within the free API quota.
+            enriched = []
+            supplemented = 0
+            for item in results:
+                code = str(item.get("barcode") or "")
+                if (
+                    needs_enrichment(item)
+                    and code.isdigit()
+                    and supplemented < 3
+                ):
+                    usda_product = usda.lookup_barcode(code)
+                    if usda_product is not None:
+                        item = merge_products(item, usda_product)
+                        supplemented += 1
+                enriched.append(item)
+            results = enriched
     return jsonify({"query": query, "count": len(results), "results": results})
 
 

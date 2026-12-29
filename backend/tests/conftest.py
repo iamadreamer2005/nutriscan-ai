@@ -88,11 +88,29 @@ class FakeOffClient:
         return [self.product] if self.product else []
 
 
+class FakeUsdaClient:
+    enabled = True
+
+    def __init__(self, product=None):
+        self.product = product
+        self.lookups: list[str] = []
+        self.searches: list[str] = []
+
+    def lookup_barcode(self, barcode: str):
+        self.lookups.append(barcode)
+        return self.product
+
+    def search(self, query: str, limit: int = 10):
+        self.searches.append(query)
+        return [self.product] if self.product else []
+
+
 @pytest.fixture()
 def app():
     application = create_app(TestConfig)
     application.config.update(TESTING=True)
     application.extensions["nutriscan"]["off"] = FakeOffClient()
+    application.extensions["nutriscan"]["usda"] = FakeUsdaClient()
     return application
 
 

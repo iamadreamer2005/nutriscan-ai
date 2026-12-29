@@ -126,14 +126,20 @@ end and I will wire them into the git-ignored config and finish the push.
 ## 5. Verify the live service
 
 ```bash
-curl https://nutriscan-ai.onrender.com/api/health
-curl https://nutriscan-ai.onrender.com/api/ready
+curl https://nutriscan-ai-kakk.onrender.com/api/health
+curl https://nutriscan-ai-kakk.onrender.com/api/ready
 ```
 
 Expect `"status": "ok"`, `ready` = `200` with `"storage": "ok"`, and
 `dependencies.storage = "supabase"`. Then open the site, sign in with the email
 magic link (or Google, if configured), scan/search a product, and confirm it
 appears in history.
+
+> Product data: Open Food Facts is the primary live source. For products with
+> missing nutrients, an optional free USDA FoodData Central key
+> (`USDA_FDC_API_KEY`, https://api.data.gov/signup/) enables verified-nutrition
+> enrichment/fallback. The browser camera scanner (barcode + QR) is on the
+> Dashboard and Analysis pages; keep the service worker at `nutriscan-v7` or newer.
 
 > Free-tier note: Render free web services sleep after inactivity; the first
 > request can take 30–60 s. The disk is ephemeral — that is why all data lives

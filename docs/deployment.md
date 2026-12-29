@@ -7,7 +7,7 @@ and PostgreSQL. The Android app is built locally and points at the Render URL.
 ```
 Render (Flask + Gunicorn + web/) ──► Supabase (Auth + Postgres + RLS)
         │
-        └──► Open Food Facts API, NVIDIA NIM API
+        └──► Open Food Facts API, USDA FoodData Central (optional), NVIDIA NIM API
 ```
 
 ---
@@ -144,6 +144,7 @@ only to the injected `$PORT`.
 | `NVIDIA_REASONING_EFFORT` | `medium` | Shared setting for every AI feature |
 | `NVIDIA_API_URL` | optional full override | Normally derived from `NVIDIA_BASE_URL` |
 | `OFF_USER_AGENT` | `NutriScanAI/1.0 (VTU project; you@example.com)` | Open Food Facts asks clients to identify themselves |
+| `USDA_FDC_API_KEY` | optional | Free key from https://api.data.gov/signup/; fills missing nutrition from USDA FoodData Central |
 | `ALLOW_DEMO_MODE` | `false` | `true` only for a supervised demo |
 | `ALLOW_MEMORY_DB` | `false` | Forces Supabase; prevents silent data loss |
 | `RATE_LIMIT_PER_MINUTE` | `60` | Per host; counters shared across Gunicorn workers via local SQLite |

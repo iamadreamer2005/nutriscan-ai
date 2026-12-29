@@ -4,7 +4,9 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 
 from app.utils.errors import UpstreamError
-from tests.conftest import SAMPLE_PRODUCT, FakeOffClient
+from tests.conftest import SAMPLE_PRODUCT, FakeOffClient, FakeUsdaClient
+from tests.test_usda_fdc import SAMPLE_USDA_FOOD
+from app.services.usda_fdc import normalize_usda_food
 
 
 def test_lookup_requires_auth(client):
@@ -74,6 +76,43 @@ def test_search_empty_results(client, auth, app):
     response = client.get("/api/products/search?q=nothing", headers=auth)
     assert response.status_code == 200
     assert response.get_json()["results"] == []
+
+
+def test_lookup_enriches_sparse_off_product_from_usda(client, auth, app):
+    sparse = {**SAMPLE_PRODUCT, "nutrition": {"energy_kcal": 390}}
+    app.extensions["nutriscan"]["off"] = FakeOffClient(product=sparse)
+    usda = FakeUsdaClient(product=normalize_usda_food(SAMPLE_USDA_FOOD))
+    app.extensions["nutriscan"]["usda"] = usda
+
+    response = client.get("/api/products/lookup?barcode=094395000172", headers=auth)
+    assert response.status_code == 200
+    body = response.get_json()
+    assert body["source"] == "open_food_facts+usda_fdc"
+    assert body["product"]["name"] == SAMPLE_PRODUCT["name"]
+    assert body["product"]["nutrition"]["protein_g"] == 21.4
+    assert usda.lookups == ["094395000172"]
+
+
+def test_lookup_falls_back_to_usda_when_off_has_no_record(client, auth, app):
+    app.extensions["nutriscan"]["off"] = FakeOffClient(product=None)
+    app.extensions["nutriscan"]["usda"] = FakeUsdaClient(
+        product=normalize_usda_food(SAMPLE_USDA_FOOD)
+    )
+    response = client.get("/api/products/lookup?barcode=094395000172", headers=auth)
+    assert response.status_code == 200
+    body = response.get_json()
+    assert body["source"] == "usda_fdc"
+    assert body["product"]["name"] == "CHEDDAR CHEESE"
+
+
+def test_search_falls_back_to_usda_when_off_returns_no_results(client, auth, app):
+    app.extensions["nutriscan"]["off"] = FakeOffClient(product=None)
+    usda = FakeUsdaClient(product=normalize_usda_food(SAMPLE_USDA_FOOD))
+    app.extensions["nutriscan"]["usda"] = usda
+    response = client.get("/api/products/search?q=cheddar", headers=auth)
+    assert response.status_code == 200
+    assert response.get_json()["count"] == 1
+    assert usda.searches == ["cheddar"]
 
 
 def test_manual_product_requires_at_least_one_nutrition_value(client, auth):

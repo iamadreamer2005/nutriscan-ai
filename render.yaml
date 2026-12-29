@@ -61,6 +61,9 @@ services:
         value: medium
       - key: OFF_USER_AGENT
         sync: false
+      # Optional: free USDA FoodData Central key for verified-nutrition fallback.
+      # Add manually in the Render dashboard: USDA_FDC_API_KEY
+      # Sign up at https://api.data.gov/signup/
       - key: ALLOW_DEMO_MODE
         value: "false"
       - key: ALLOW_MEMORY_DB

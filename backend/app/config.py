@@ -108,6 +108,11 @@ class Config:
         "OFF_USER_AGENT", "NutriScanAI/1.0 (VTU academic project; contact: student@example.com)"
     )
 
+    # --- USDA FoodData Central (optional verified-nutrition fallback) ------
+    USDA_FDC_API_KEY = os.getenv("USDA_FDC_API_KEY", "").strip()
+    USDA_FDC_BASE_URL = os.getenv("USDA_FDC_BASE_URL", "https://api.nal.usda.gov/fdc/v1").rstrip("/")
+    USDA_FDC_TIMEOUT_SECONDS = float(os.getenv("USDA_FDC_TIMEOUT_SECONDS", "10"))
+
     # --- Behaviour flags -------------------------------------------------
     # Demo mode allows a clearly-labelled sample account so the project can be
     # demonstrated without Supabase credentials. It defaults to ON for a
@@ -172,3 +177,6 @@ class TestConfig(Config):
     RATE_LIMIT_STORE = "memory"
     PRODUCT_CACHE_TTL = timedelta(hours=24)
     PRODUCT_CACHE_TTL_HOURS = 24.0
+    USDA_FDC_API_KEY = ""
+    USDA_FDC_BASE_URL = "https://api.nal.usda.gov/fdc/v1"
+    USDA_FDC_TIMEOUT_SECONDS = 5.0

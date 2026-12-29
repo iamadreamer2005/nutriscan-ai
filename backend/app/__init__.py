@@ -32,6 +32,7 @@ from .services.auth import AuthService
 from .services.demo_seed import seed_demo_data
 from .services.nvidia_client import NvidiaClient
 from .services.openfoodfacts import OpenFoodFactsClient
+from .services.usda_fdc import UsdaFdcClient
 from .services.repository import MemoryRepository, SupabaseRepository
 from .services.sql_repository import SqlRepository
 from .utils.decorators import build_rate_limiter
@@ -147,6 +148,13 @@ def create_app(config_object: type[Config] = Config) -> Flask:
         user_agent=cfg.get("OFF_USER_AGENT"),
         timeout=cfg.get("OFF_TIMEOUT_SECONDS", 10.0),
     )
+    usda_client = UsdaFdcClient(
+        api_key=cfg.get("USDA_FDC_API_KEY", ""),
+        base_url=cfg.get("USDA_FDC_BASE_URL"),
+        timeout=cfg.get("USDA_FDC_TIMEOUT_SECONDS", 10.0),
+    )
+    if not usda_client.enabled:
+        logger.info("USDA_FDC_API_KEY is not set - using Open Food Facts only for product data.")
 
     auth_service = AuthService(
         jwt_secret=cfg.get("SUPABASE_JWT_SECRET", ""),
@@ -165,6 +173,7 @@ def create_app(config_object: type[Config] = Config) -> Flask:
         "repo_backend": backend_name,
         "nvidia": nvidia,
         "off": off_client,
+        "usda": usda_client,
         "auth": auth_service,
         "analysis": AnalysisService(coordinator),
         "limiter": limiter,
